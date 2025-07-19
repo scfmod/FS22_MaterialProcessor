@@ -205,7 +205,7 @@ function ProcessorDischargeNode:setDischargeEffectActive(isActive, force, fillTy
                 fillTypeIndex = self.processor:getFillUnitFillTypeIndex(self.fillUnitIndex)
             end
 
-            g_effectManager:setFillType(self.effects, fillTypeIndex)
+            g_effectManager:setEffectTypeInfo(self.effects, fillTypeIndex)
             g_effectManager:startEffects(self.effects)
             g_animationManager:startAnimations(self.animationNodes)
 
@@ -746,7 +746,7 @@ function ProcessorDischargeNode:updateRaycast()
 
     self.isAsyncRaycastActive = true
 
-    raycastAll(x, y, z, dx, dy, dz, "raycastCallbackDischargeNode", self.maxDistance, self, ProcessorDischargeNode.RAYCAST_COLLISION_MASK, false, false)
+    raycastAll(x, y, z, dx, dy, dz, self.maxDistance, "raycastCallbackDischargeNode", self, ProcessorDischargeNode.RAYCAST_COLLISION_MASK, false, false)
 
     ---@diagnostic disable-next-line: missing-parameter
     self:raycastCallbackDischargeNode(nil)
