@@ -1,6 +1,6 @@
 {
     "archive": {
-        "targetFile": "build/FS22_1_MaterialProcessor.zip",
+        "targetFile": "build/FS25_MaterialProcessor.zip",
         "extensions": [
             "xml",
             "dds",

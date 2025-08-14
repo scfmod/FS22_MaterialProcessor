@@ -1,70 +1,98 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
-    <GuiElement type="empty" profile="newLayer" />
-    <GuiElement type="bitmap" profile="mProcessor_dialogFullscreenBackground" />
-    <GuiElement type="bitmap" profile="bgVignette" />
-    <GuiElement type="bitmap" profile="bgGlowDialog" />
+    <GuiElement profile="newLayer" />
+    <Bitmap id="dialogBg" profile="mProcessor_dialogFullscreenBg" />
 
-    <GuiElement type="bitmap" id="dialogElement" profile="mProcessor_dialog">
-        <GuiElement type="bitmap" profile="mProcessor_dialogStripesBarLeft" />
-        <GuiElement type="bitmap" profile="mProcessor_dialogStripesBarRight" />
+    <Bitmap id="dialogElement" profile="mProcessor_dialogBg">
+        <ThreePartBitmap profile="fs25_dialogBgMiddleSmall" />
+        <ThreePartBitmap profile="fs25_dialogBgTopSmall" />
+        <ThreePartBitmap profile="fs25_dialogBgBottom" />
 
-        <GuiElement type="empty" profile="mProcessor_dialogHeader">
-            <GuiElement type="text" profile="mProcessor_dialogHeaderTitle" id="dialogTitle" text="Title" />
+        <Text position="0 -40px" profile="mProcessor_dialogTitle" text="MaterialProcessor Configuration" id="dialogTitle" />
+
+        <GuiElement profile="mProcessor_dialogContent">
+            <SmoothList profile="mProcessor_list" id="list" focusInit="onOpen" onDoubleClick="onItemDoubleClick">
+                <ListItem profile="mProcessor_listItem">
+                    <Bitmap name="image" profile="mProcessor_listItemImage" />
+                    <Text name="title" profile="mProcessor_listItemTextTitle" />
+                    <Text name="text" profile="mProcessor_listItemTextMiddle" text="Crushed Stone" />
+                    <Text name="info" profile="mProcessor_listItemTextRight" text="300 l/s" />
+                </ListItem>
+            </SmoothList>
         </GuiElement>
 
-        <GuiElement type="bitmap" profile="mProcessor_areaDialogContent">
-            <GuiElement type="bitmap" profile="mProcessor_dialogTopShadow" />
-            <GuiElement type="bitmap" profile="mProcessor_dialogBottomShadow" />
+        <BoxLayout profile="fs25_dialogButtonBox">
+            <Button id="backButton" onClick="onClickBack" profile="buttonBack" text="$l10n_button_back" />
+            <Button id="toggleHudButton" profile="buttonActivate" text="Toggle HUD" onClick="onClickToggleHud" />
+            <Button id="applyButton" onClick="onClickApply" profile="buttonOK" text="$l10n_button_apply" />
+        </BoxLayout>
+    </Bitmap>
 
-            <GuiElement
-                type="smoothList"
-                id="list"
-                profile="mProcessor_dialogList"
-                focusInit="onOpen"
-                onDoubleClick="onItemDoubleClick"
-                focusChangeLeft="unitsList"
-                focusChangeRight="nil"
-                focusChangeTop="nil"
-                focusChangeBottom="nil"
-            >
-                <GuiElement type="listItem" profile="mProcessor_dialogListItem">
-                    <GuiElement type="bitmap" name="image" profile="mProcessor_dialogListItemImage" />
-                    <GuiElement type="text" name="title" profile="mProcessor_dialogListItemTitle" />
-                    <GuiElement type="text" name="text" profile="mProcessor_dialogListItemText" text="Crushed Stone" />
-                    <GuiElement type="text" name="info" profile="mProcessor_dialogListItemInfo" text="300 l/s" />
-                </GuiElement>
-            </GuiElement>
+    <GuiProfiles>
+        <Profile name="mProcessor_dialogFullscreenBg" extends="dialogFullscreenBg">
+            <imageColor value="0.013 0.013 0.013 0.9" />
+        </Profile>
 
-            <GuiElement type="threePartBitmap" profile="mProcessor_dialogListVerticalSlider">
-                <GuiElement type="slider" profile="mProcessor_dialogListVerticalSliderBar" dataElementId="list" handleFocus="false" />
-            </GuiElement>
-        </GuiElement>
+        <Profile name="mProcessor_dialogBg" extends="fs25_dialogBg">
+            <size value="600px 720px" />
+            <imageColor value="0 0 0 0" />
+        </Profile>
 
-        <GuiElement type="flowLayout" profile="mProcessor_dialogActionBox">
-            <GuiElement type="button" profile="mProcessor_dialogActionButtonBack" text="$l10n_button_back" onClick="onClickBack" id="backButton" />
-            <GuiElement type="button" profile="mProcessor_dialogActionButtonToggleHud" text="$l10n_action_disableHud" onClick="onClickToggleHud" id="toggleHudButton" />
-            <GuiElement type="button" profile="mProcessor_dialogActionButtonApply" text="$l10n_button_apply" onClick="onClickApply" id="applyButton" />
-        </GuiElement>
-    </GuiElement>
+        <Profile name="mProcessor_dialogTitle" extends="fs25_dialogTitle">
+            <textSize value="18px" />
+        </Profile>
 
-    <GuiElement type="bitmap" profile="mProcessor_dialogUnitsFrame">
-        <GuiElement type="text" id="dialogUnitsTitle" profile="mProcessor_dialogUnitsTitle" text="Units" />
-        <GuiElement
-            type="smoothList"
-            id="unitsList"
-            profile="mProcessor_dialogUnitsList"
-            focusChangeRight="list"
-            focusChangeLeft="nil"
-            focusChangeTop="nil"
-            focusChangeBottom="nil"
-            selectedWithoutFocus="false"
-        >
-            <GuiElement type="listItem" profile="mProcessor_dialogUnitsListItem">
-                <GuiElement type="bitmap" name="image" profile="mProcessor_dialogUnitsListItemImage" />
-                <GuiElement type="text" name="title" profile="mProcessor_dialogUnitsListItemTitle" />
-                <GuiElement type="text" name="ratio" profile="mProcessor_dialogUnitsListItemRatio" />
-            </GuiElement>
-        </GuiElement>
-    </GuiElement>
+        <Profile name="mProcessor_dialogContent" with="anchorBottomCenter">
+            <size value="550px 600px" />
+            <position value="0 80px" />
+        </Profile>
+
+        <Profile name="mProcessor_list" extends="list" with="anchorTopLeft">
+            <size value="550px 600px" />
+            <isHorizontalList value="false" />
+        </Profile>
+
+        <Profile name="mProcessor_listItem" with="anchorTopStretchingX">
+            <height value="56px" />
+            <imageColor value="0.02732 0.02732 0.02732 0.5" />
+            <imageFocusedColor value="$preset_fs25_colorMainHighlight" />
+            <imageSelectedColor value="$preset_fs25_colorMainHighlight" />
+        </Profile>
+
+        <Profile name="mProcessor_listItemImage" extends="baseReference" with="anchorMiddleLeft">
+            <size value="32px 32px" />
+            <position value="10px 0" />
+        </Profile>
+
+        <Profile name="mProcessor_listItemText" extends="textDefault" with="anchorMiddleLeft">
+            <size value="200px 32px" />
+            <position value="56px 0" />
+            <textAutoWidth value="true" />
+            <textColor value="$preset_fs25_colorMainLight" />
+        </Profile>
+
+        <Profile name="mProcessor_listItemTextTitle" extends="textDefault" with="anchorMiddleLeft">
+            <size value="180px 32px" />
+            <position value="56px 0" />
+            <textAutoWidth value="false" />
+            <textColor value="$preset_fs25_colorMainLight" />
+            <textAlignment value="left" />
+        </Profile>
+
+        <Profile name="mProcessor_listItemTextMiddle" extends="textDefault" with="anchorMiddleLeft">
+            <size value="150px 32px" />
+            <position value="240px 0" />
+            <textAutoWidth value="false" />
+            <textColor value="$preset_fs25_colorMainLight" />
+            <textAlignment value="left" />
+        </Profile>
+
+        <Profile name="mProcessor_listItemTextRight" extends="textDefault" with="anchorMiddleLeft">
+            <size value="100px 32px" />
+            <position value="400px 0" />
+            <textAutoWidth value="false" />
+            <textColor value="$preset_fs25_colorMainLight" />
+            <textAlignment value="right" />
+        </Profile>
+    </GuiProfiles>
 </GUI>

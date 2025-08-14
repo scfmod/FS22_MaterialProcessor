@@ -4,6 +4,7 @@
         <text name="action_changeConfiguration" text="Change configuration" />
         <text name="action_disableHud" text="Disable HUD" />
         <text name="action_enableHud" text="Enable HUD" />
+        <text name="input_MATERIAL_PROCESSOR_CONFIG" text="Material Processor Configuration" />
         <text name="input_SELECT_CONFIGURATION" text="Select configuration" />
         <text name="ui_dialogTitleInput" text="Select input" />
         <text name="ui_dialogTitleOutput" text="Select output" />

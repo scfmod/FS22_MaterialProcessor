@@ -1,0 +1,25 @@
+<texture>
+    <meta>
+        <filename>ui_elements.png</filename>
+        <size width="1024" height="1024" />
+    </meta>
+
+    <slices>
+        <!-- Shadow effects used in GUI profiles -->
+        <slice id="shadow" uvs="0px 936px 1024px 56px" />
+        <slice id="list_shadow" uvs="82px 936px 860px 56px" />
+        
+        <!-- Bar elements used for stripes -->
+        <slice id="bar" uvs="0px 992px 1024px 28px" />
+        <slice id="bar_small" uvs="0px 992px 200px 32px" />
+        
+        <!-- List elements -->
+        <slice id="list_box" uvs="513px 513px 252px 34px" />
+        <slice id="list_box_selected" uvs="513px 577px 252px 34px" />
+        <slice id="list_box_hover" uvs="513px 641px 252px 34px" />
+        
+        <!-- Basic UI elements -->
+        <slice id="mask_overlay" uvs="768px 769px 256px 256px" />
+        <slice id="mask_overlay_shadow" uvs="512px 769px 256px 256px" />
+    </slices>
+</texture>

@@ -24,7 +24,7 @@ Documentation files:
         <type name="..." parent="..." className="..." filename="...">
             ...
             <!-- Add materialProcesor as last entry to type -->
-            <specialization name="FS22_1_MaterialProcessor.materialProcessor" />
+            <specialization name="FS25_MaterialProcessor.materialProcessor" />
         </type>
     </vehicleTypes>
     ...
@@ -78,7 +78,7 @@ For implementing a Blend Processor [read more here](./PROCESSOR_BLEND.md).
 
 ## InteractiveControl
 
-When [FS22_interactiveControl](https://www.farming-simulator.com/mod.php?mod_id=259051) mod is active, new IC functions will be available for use:
+When [FS25_interactiveControl](https://www.farming-simulator.com/mod.php?mod_id=259051) mod is active, new IC functions will be available for use:
 
 | Function | Description |
 |----------|-------------|

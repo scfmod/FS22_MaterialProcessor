@@ -69,7 +69,7 @@ function MaterialProcessor.registerEventListeners(vehicleType)
     SpecializationUtil.registerEventListener(vehicleType, 'onUpdate', MaterialProcessor)
     SpecializationUtil.registerEventListener(vehicleType, 'onUpdateTick', MaterialProcessor)
 
-    SpecializationUtil.registerEventListener(vehicleType, 'registerActionEvents', MaterialProcessor)
+    SpecializationUtil.registerEventListener(vehicleType, 'onRegisterActionEvents', MaterialProcessor)
 
     SpecializationUtil.registerEventListener(vehicleType, "onReadStream", MaterialProcessor)
     SpecializationUtil.registerEventListener(vehicleType, "onWriteStream", MaterialProcessor)
@@ -83,6 +83,9 @@ function MaterialProcessor:onLoad()
 
     ---@type MaterialProcessorSpecialization
     local spec = self[MaterialProcessor.SPEC_NAME]
+
+    -- Initialize action events table properly
+    spec.actionEvents = {}
 
     spec.state = Processor.STATE_OFF
     spec.dirtyFlagState = self:getNextDirtyFlag()
@@ -280,15 +283,15 @@ end
 
 ---@param isActiveForInput boolean
 ---@param isActiveForInputIgnoreSelection boolean
-function MaterialProcessor:registerActionEvents(isActiveForInput, isActiveForInputIgnoreSelection)
+function MaterialProcessor:onRegisterActionEvents(isActiveForInput, isActiveForInputIgnoreSelection)
     ---@type MaterialProcessorSpecialization
     local spec = self[MaterialProcessor.SPEC_NAME]
 
     if self.isClient then
-        self:clearActionEvents(spec.actionEvents)
+        self:clearActionEventsTable(spec.actionEvents)
 
         if isActiveForInputIgnoreSelection then
-            local _, actionId = self:addActionEvent(spec.actionEvents, InputAction.IMPLEMENT_EXTRA4, self, MaterialProcessor.actionEventOpenDialog, false, true, false, true)
+            local _, actionId = self:addActionEvent(spec.actionEvents, InputAction.MATERIAL_PROCESSOR_CONFIG, self, MaterialProcessor.actionEventOpenDialog, false, true, false, true)
             g_inputBinding:setActionEventTextPriority(actionId, GS_PRIO_NORMAL)
             g_inputBinding:setActionEventText(actionId, g_i18n:getText('action_changeConfiguration'))
 
@@ -297,8 +300,15 @@ function MaterialProcessor:registerActionEvents(isActiveForInput, isActiveForInp
                 g_inputBinding:setActionEventTextPriority(actionId, GS_PRIO_NORMAL)
             end
 
-            self:updateActionEvents()
+            -- Use the static function call like TerraFarm does
+            MaterialProcessor.updateActionEvents(self)
         end
+    end
+end
+
+function MaterialProcessor.updateActionEvents(vehicle)
+    if vehicle.updateActionEvents ~= nil then
+        vehicle:updateActionEvents()
     end
 end
 
@@ -329,7 +339,24 @@ function MaterialProcessor:actionEventOpenDialog()
     ---@type MaterialProcessorSpecialization
     local spec = self[MaterialProcessor.SPEC_NAME]
 
-    g_processorConfigurationDialog:show(spec.processor)
+    if spec.processor and g_client ~= nil then
+        -- Use our custom dialog
+        if g_processorGui and g_processorGui.openConfigurationDialog then
+            -- Pass the processor object, not the vehicle
+            g_processorGui:openConfigurationDialog(spec.processor)
+        else
+            -- Fallback to basic message
+            local text = string.format("MaterialProcessor Configurations:\n\n")
+            if spec.processor.configurations then
+                for i, config in ipairs(spec.processor.configurations) do
+                    text = text .. string.format("%d. %s\n", i, config.name or "Unnamed")
+                end
+            end
+            
+            -- Use base game message system
+            g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_OK, text)
+        end
+    end
 end
 
 function MaterialProcessor:actionEventToggleDischargeToGround()

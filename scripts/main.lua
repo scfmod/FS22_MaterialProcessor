@@ -9,6 +9,9 @@ end
 ---@diagnostic disable-next-line: lowercase-global
 g_debugMaterialProcessor = fileExists(g_currentModDirectory .. 'scripts/debug.lua')
 
+-- Add texture configuration loading like TerraFarm does
+g_overlayManager:addTextureConfigFile(g_currentModDirectory .. 'textures/ui_elements.xml', 'materialProcessor', nil)
+
 local generateSchema = false
 
 if generateSchema then
@@ -41,11 +44,20 @@ load('hud/ProcessorHUD.lua')
 load('extensions/GuiOverlayExtension.lua')
 load('extensions/InteractiveControlExtension.lua')
 
+-- Specializations
+load('specializations/MaterialProcessor.lua')
+
 ---@diagnostic disable-next-line: lowercase-global
 g_processorGui = ProcessorGUI.new()
 
 ---@diagnostic disable-next-line: lowercase-global
 g_processorHud = ProcessorHUD.new()
+
+---@diagnostic disable-next-line: lowercase-global
+g_materialProcessorMod = {
+    gui = g_processorGui,
+    hud = g_processorHud
+}
 
 if g_client ~= nil then
     g_processorGui:load()
