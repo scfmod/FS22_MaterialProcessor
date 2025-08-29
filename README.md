@@ -8,7 +8,7 @@ Vehicle specialization for processing material inputs and outputs.
 
 ```
 author: scfmod
-url:    https://github.com/scfmod/FS25_MaterialProcessor
+url:    https://github.com/scfmod/FS22_MaterialProcessor
 
 If you distribute this mod, always include this info.
 
@@ -19,7 +19,7 @@ IT TO LEARN, FORK AND SPREAD THE KNOWLEDGE.
 
 ## How to download and install
 
-Download the latest [```FS25_MaterialProcessor.zip```](https://github.com/scfmod/FS25_MaterialProcessor/releases/latest/download/FS25_MaterialProcessor.zip) and copy/move it into your FS25 mods folder.
+Download the latest [```FS22_1_MaterialProcessor.zip```](https://github.com/scfmod/FS22_MaterialProcessor/releases/latest/download/FS22_1_MaterialProcessor.zip) and copy/move it into your FS22 mods folder.
 
 ## Multiplayer
 
