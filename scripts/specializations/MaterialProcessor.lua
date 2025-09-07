@@ -84,6 +84,9 @@ function MaterialProcessor:onLoad()
     ---@type MaterialProcessorSpecialization
     local spec = self[MaterialProcessor.SPEC_NAME]
 
+    -- Initialize action events table properly
+    spec.actionEvents = {}
+
     spec.state = Processor.STATE_OFF
     spec.dirtyFlagState = self:getNextDirtyFlag()
     spec.dirtyFlagDischarge = self:getNextDirtyFlag()
@@ -288,7 +291,7 @@ function MaterialProcessor:onRegisterActionEvents(isActiveForInput, isActiveForI
         self:clearActionEventsTable(spec.actionEvents)
 
         if isActiveForInputIgnoreSelection then
-            local _, actionId = self:addActionEvent(spec.actionEvents, InputAction.IMPLEMENT_EXTRA4, self, MaterialProcessor.actionEventOpenDialog, false, true, false, true)
+            local _, actionId = self:addActionEvent(spec.actionEvents, InputAction.MATERIAL_PROCESSOR_CONFIG, self, MaterialProcessor.actionEventOpenDialog, false, true, false, true)
             g_inputBinding:setActionEventTextPriority(actionId, GS_PRIO_NORMAL)
             g_inputBinding:setActionEventText(actionId, g_i18n:getText('action_changeConfiguration'))
 
@@ -297,8 +300,15 @@ function MaterialProcessor:onRegisterActionEvents(isActiveForInput, isActiveForI
                 g_inputBinding:setActionEventTextPriority(actionId, GS_PRIO_NORMAL)
             end
 
+            -- Use the static function call like TerraFarm does
             MaterialProcessor.updateActionEvents(self)
         end
+    end
+end
+
+function MaterialProcessor.updateActionEvents(vehicle)
+    if vehicle.updateActionEvents ~= nil then
+        vehicle:updateActionEvents()
     end
 end
 
@@ -329,7 +339,24 @@ function MaterialProcessor:actionEventOpenDialog()
     ---@type MaterialProcessorSpecialization
     local spec = self[MaterialProcessor.SPEC_NAME]
 
-    g_processorConfigurationDialog:show(spec.processor)
+    if spec.processor and g_client ~= nil then
+        -- Use our custom dialog
+        if g_processorGui and g_processorGui.openConfigurationDialog then
+            -- Pass the processor object, not the vehicle
+            g_processorGui:openConfigurationDialog(spec.processor)
+        else
+            -- Fallback to basic message
+            local text = string.format("MaterialProcessor Configurations:\n\n")
+            if spec.processor.configurations then
+                for i, config in ipairs(spec.processor.configurations) do
+                    text = text .. string.format("%d. %s\n", i, config.name or "Unnamed")
+                end
+            end
+            
+            -- Use base game message system
+            g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_OK, text)
+        end
+    end
 end
 
 function MaterialProcessor:actionEventToggleDischargeToGround()

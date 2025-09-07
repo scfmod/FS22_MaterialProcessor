@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!--
+Example configuration to add MaterialProcessor specialization to a base game vehicle.
+You can add this to any existing vehicle's XML file to enable the MaterialProcessor functionality.
+
+To use this:
+1. Find a vehicle XML file (e.g., in data/vehicles/loader/caterpillar950M/caterpillar950M.xml)
+2. Add the <materialProcessor> section to the vehicle configuration
+3. Make sure the fillUnitIndex values match the vehicle's existing fill units
+-->
+
+<vehicle>
+    <!-- Add this materialProcessor section to any vehicle that has fillUnits -->
+    <materialProcessor
+        type="split"
+        needsToBeTurnedOn="true"
+        needsToBePoweredOn="true"
+        defaultCanDischargeToGround="false"
+        canToggleDischargeToGround="true"
+        canDischargeToGroundAnywhere="false"
+        canDischargeToAnyObject="false"
+    >
+        <configurations>
+            <configuration name="Crush stones" litersPerSecond="500">
+                <input fillType="STONES" fillUnitIndex="1">
+                    <output fillType="GRAVEL" fillUnitIndex="2" ratio="0.35" />
+                    <output fillType="RUBBLE" fillUnitIndex="3" ratio="0.65" />
+                </input>
+            </configuration>
+            <configuration name="Filter gravel" litersPerSecond="800">
+                <input fillType="GRAVEL" fillUnitIndex="1">
+                    <output fillType="DIRT" fillUnitIndex="2" ratio="0.25" />
+                    <output fillType="SAND" fillUnitIndex="3" ratio="0.75" />
+                </input>
+            </configuration>
+        </configurations>
+
+        <dischargeNodes>
+            <node />
+            <node />
+        </dischargeNodes>
+    </materialProcessor>
+
+    <!-- Make sure to also add the specialization to the vehicle's specializations list -->
+    <!-- 
+    <specializations>
+        <specialization name="FS25_MaterialProcessor.materialProcessor" />
+    </specializations>
+    -->
+</vehicle>

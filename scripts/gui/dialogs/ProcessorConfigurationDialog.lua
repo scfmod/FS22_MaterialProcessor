@@ -14,21 +14,13 @@ ProcessorConfigurationDialog = {}
 
 ProcessorConfigurationDialog.CLASS_NAME = 'ProcessorConfigurationDialog'
 ProcessorConfigurationDialog.XML_FILENAME = g_currentModDirectory .. 'xml/dialogs/ProcessorConfigurationDialog.xml'
-ProcessorConfigurationDialog.CONTROLS = {
-    'dialogTitle',
-    'list',
-    'dialogUnitsTitle',
-    'unitsList',
-    'toggleHudButton'
-}
 
 local ProcessorConfigurationDialog_mt = Class(ProcessorConfigurationDialog, MessageDialog)
 
 function ProcessorConfigurationDialog.new()
     ---@type ProcessorConfigurationDialog
     local self = MessageDialog.new(nil, ProcessorConfigurationDialog_mt)
-
-    self:registerControls(ProcessorConfigurationDialog.CONTROLS)
+    ---@cast self ProcessorConfigurationDialog
 
     self.configurations = {}
     self.displayUnits = {}
@@ -51,41 +43,51 @@ end
 function ProcessorConfigurationDialog:onGuiSetupFinished()
     self:superClass().onGuiSetupFinished(self)
 
-    self.list:setDataSource(self)
-    self.unitsList:setDataSource(self)
+    if self.list then
+        self.list:setDataSource(self)
+    end
+    
+    if self.unitsList then
+        self.unitsList:setDataSource(self)
+    end
 end
 
 ---@param processor Processor
 function ProcessorConfigurationDialog:show(processor)
-    if processor ~= nil then
-        self.processor = processor
-        g_gui:showDialog(ProcessorConfigurationDialog.CLASS_NAME)
-    end
+    self.processor = processor
+    g_gui:showDialog(ProcessorConfigurationDialog.CLASS_NAME)
 end
 
 function ProcessorConfigurationDialog:onOpen()
     self:superClass().onOpen(self)
 
-    local config = self.processor:getConfiguration()
+    if self.processor then
+        local config = self.processor:getConfiguration()
 
-    if config ~= nil then
-        self.dialogTitle:setText(config:getDialogTitle())
-    else
-        self.dialogTitle:setText()
-    end
-
-    self:updateConfigurations()
-
-    for _, config in ipairs(self.configurations) do
-        if config == self.processor.config then
-            self.list.soundDisabled = true
-            self.list:setSelectedIndex(config.index)
-            self.list.soundDisabled = false
-            break
+        if config ~= nil then
+            self.dialogTitle:setText(config:getDialogTitle())
+        else
+            self.dialogTitle:setText("MaterialProcessor Configuration")
         end
+
+        self:updateConfigurations()
+
+        for _, config in ipairs(self.configurations) do
+            if config == self.processor.config then
+                self.list.soundDisabled = true
+                self.list:setSelectedIndex(config.index)
+                self.list.soundDisabled = false
+                break
+            end
+        end
+
+        self:updateDisplayUnits()
+    else
+        self.dialogTitle:setText("MaterialProcessor Test Dialog")
+        self.configurations = {}
+        self.list:reloadData()
     end
 
-    self:updateDisplayUnits()
     self:updateMenuButtons()
 end
 
@@ -98,7 +100,11 @@ function ProcessorConfigurationDialog:onClose()
 end
 
 function ProcessorConfigurationDialog:updateConfigurations()
-    self.configurations = self.processor.configurations
+    if self.processor then
+        self.configurations = self.processor.configurations
+    else
+        self.configurations = {}
+    end
     self.list:reloadData()
 end
 
@@ -187,15 +193,21 @@ function ProcessorConfigurationDialog:updateDisplayUnits()
             end
         end
 
-        self.dialogUnitsTitle:setText(config:getUnitsListTitle())
-        self.dialogUnitsTitle:setVisible(true)
+        if self.dialogUnitsTitle then
+            self.dialogUnitsTitle:setText(config:getUnitsListTitle())
+            self.dialogUnitsTitle:setVisible(true)
+        end
     else
         self.displayUnits = {}
 
-        self.dialogUnitsTitle:setVisible(false)
+        if self.dialogUnitsTitle then
+            self.dialogUnitsTitle:setVisible(false)
+        end
     end
 
-    self.unitsList:reloadData()
+    if self.unitsList then
+        self.unitsList:reloadData()
+    end
 end
 
 ---@param index number | nil

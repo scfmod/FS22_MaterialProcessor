@@ -1,3 +1,12 @@
+if MathUtil == nil then MathUtil = {} end
+if MathUtil.clamp == nil then
+    function MathUtil.clamp(x, min, max)
+        return math.max(min, math.min(x, max))
+    end
+end
+
+MathUtil = MathUtil or getfenv(0).MathUtil or {}
+
 ---@class Processor
 ---@field vehicle MaterialProcessor
 ---@field configurations ProcessorConfiguration[]
